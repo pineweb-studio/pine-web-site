@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Versátil Store Multimarcas</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 100%22%3E%3Cpath d=%22M0 0h34l30 70-15 30z%22 fill=%22%23d6b46a%22/%3E%3Cpath d=%22M78 0h34L66 92 55 66z%22 fill=%22%23d6b46a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE  boutique masculina de bairro com marcas grandes: sóbria, confiante, sem gritaria
+   IDEA   a vitrine da Av. Santos Dumont à noite: fundo preto, o V dourado da marca e as peças iluminadas como num provador
+   PICTURE abertura com o V dourado se montando e a cortina subindo; depois a própria vitrine de peças com os tamanhos à mostra
+   COLOUR preto da marca #0d0d0e, marfim #f1ece2 para texto, dourado #d6b46a do logo como único destaque
+   TYPE   Montserrat 800 (a letra do logo) + Manrope no texto
+   LAYOUT barra fixa com logo, Meu tamanho e sacola; faixa da loja; vitrine em grade 4/3/2 colunas; no celular 2 colunas e a sacola sempre a um toque */
+:root{color-scheme:dark;--bg:#0d0d0e;--s1:#161618;--s2:#1f1f22;--line:#2c2c30;--ink:#f1ece2;--mut:#a7a196;--gold:#d6b46a;--gold2:#f0d993;--goldd:#a9823a;--ok:#8fcf9f;--off:#5d5a55;--d:"Montserrat",system-ui,sans-serif;--b:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.gold{background:linear-gradient(135deg,var(--goldd),var(--gold2) 45%,var(--gold) 70%,var(--goldd));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* abertura */
+#intro{position:fixed;inset:0;z-index:90;background:#070707;display:grid;place-items:center;transition:transform .9s cubic-bezier(.77,0,.18,1);cursor:pointer}
+#intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#intro.up{transform:translateY(-100%)}
+#intro.gone{display:none}
+.lk{display:flex;align-items:center;gap:clamp(12px,3vw,22px)}
+.lk svg{width:clamp(70px,16vw,120px);height:auto;overflow:visible}
+.lk .l{transform:translate(-40px,-60px);opacity:0;animation:inL .7s .15s cubic-bezier(.2,.8,.2,1) forwards}
+.lk .r{transform:translate(40px,-60px);opacity:0;animation:inL .7s .35s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes inL{to{transform:none;opacity:1}}
+.wm{font:800 clamp(30px,7.4vw,58px)/.92 var(--d);letter-spacing:.01em;text-transform:uppercase}
+.wm span{display:block;overflow:hidden}
+.wm i{display:block;font-style:normal;transform:translateY(105%);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+.wm span:nth-child(1) i{animation-delay:.75s}.wm span:nth-child(2) i{animation-delay:.88s}
+.wm small{display:block;font:600 clamp(9px,1.9vw,13px)/1 var(--d);letter-spacing:.2em;margin-top:10px;opacity:0;animation:sp 1s 1.15s ease forwards}
+@keyframes rise{to{transform:none}}
+@keyframes sp{from{letter-spacing:.2em;opacity:0}to{letter-spacing:.62em;opacity:1}}
+.skip{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mut)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .w{display:flex;align-items:center;gap:12px;min-height:64px}
+.mini{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mini svg{width:34px;height:auto}
+.mini b{font:800 15px/1 var(--d);text-transform:uppercase;letter-spacing:.02em}
+.mini b small{display:block;font:600 8.5px/1 var(--d);letter-spacing:.4em;color:var(--mut);margin-top:4px}
+.sp{flex:1}
+.bag{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.bag svg{width:18px;height:18px}
+.bag em{font-style:normal;background:var(--gold);color:#111;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.lnk{font-weight:600;font-size:14px;color:var(--mut);text-decoration:none;padding:10px 6px}
+.lnk:hover{color:var(--ink)}
+
+/* faixa da loja */
+.hero{padding-block:clamp(28px,5vw,64px) clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font:800 clamp(34px,5.4vw,60px)/1.02 var(--d);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.hero p{margin:0;color:var(--mut);max-width:52ch;font-size:17px}
+.side{display:grid;gap:14px}
+.mos{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(260px,30vw,380px)}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.mos img:first-child{grid-row:span 2}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts div{padding:16px 14px;background:var(--s1)}
+.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font:800 clamp(22px,2.6vw,30px)/1 var(--d);white-space:nowrap}
+.facts span{display:block;font-size:13px;color:var(--mut);margin-top:6px;line-height:1.35}
+.stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+.brands{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--s1)}
+.brands div{display:inline-flex;gap:56px;padding:15px 0;animation:mq 32s linear infinite;font:800 17px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* filtros */
+.fl{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.fl .w{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:12px}
+.grp{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.grp::-webkit-scrollbar{display:none}
+.grp>span{flex:none;font-size:13px;color:var(--mut);margin-right:4px;white-space:nowrap}
+.ch{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 15px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ch[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ch.sz{border-radius:8px;min-width:44px;padding:0 10px;font-family:var(--d)}
+.ch.sz[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+.cnt{margin-left:auto;font-size:13.5px;color:var(--mut);white-space:nowrap}
+
+/* vitrine */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);padding-block:24px 56px}
+.card{all:unset;display:flex;flex-direction:column;gap:9px;cursor:pointer;border-radius:14px}
+.ph{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--s2)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .ph img{transform:scale(1.035)}
+.badge{position:absolute;left:10px;top:10px;background:rgba(10,10,10,.82);color:var(--gold2);font-size:12px;font-weight:700;padding:5px 9px;border-radius:6px}
+.badge.no{color:var(--ink)}
+.mk{font:700 11.5px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.nm{font-weight:600;font-size:15.5px;line-height:1.3}
+.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr b{font:800 18px/1 var(--d);white-space:nowrap}
+.pr small{color:var(--mut);font-size:13px;white-space:nowrap}
+.szs{display:flex;gap:5px;flex-wrap:wrap}
+.szs i{font:700 12px/1 var(--d);font-style:normal;min-width:32px;text-align:center;padding:6px 4px;border:1px solid var(--line);border-radius:6px}
+.szs i.out{color:var(--off);text-decoration:line-through;border-color:#222}
+.szs i.hit{border-color:var(--gold);color:var(--gold2)}
+.empty{grid-column:1/-1;text-align:center;padding:56px 16px;color:var(--mut)}
+.empty button{margin-top:12px}
+
+/* loja física */
+.visit{background:var(--s1);border-top:1px solid var(--line)}
+.visit .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(36px,5vw,64px)}
+.visit h2{font:800 clamp(28px,3.6vw,40px)/1.05 var(--d);letter-spacing:-.02em;margin:0 0 12px}
+.visit p{color:var(--mut);margin:0 0 20px;max-width:54ch}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 22px;font-size:15.5px}
+.hrs dt{color:var(--mut)}.hrs dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:transparent;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--goldd));color:#141414;border:0}
+.how{display:grid;gap:14px;align-content:start}
+.how div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.how svg{width:44px;height:44px}
+.how b{display:block;font-family:var(--d);font-weight:700;margin-bottom:2px}
+.how span{color:var(--mut);font-size:14.5px}
+footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
+.demo{font-size:13px;color:var(--mut);text-align:center;padding:10px 16px;background:#141210;border-bottom:1px solid var(--line)}
+.demo b{color:var(--gold2)}
+
+/* gaveta */
+.scr{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.scr.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;z-index:61;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--s1);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.dr.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font:800 18px/1.2 var(--d)}
+.x{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px}
+.db{flex:1;overflow:auto;padding:18px}
+.df{padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.pv .ph{aspect-ratio:4/4.4;margin-bottom:16px}
+.pv h2{font:800 24px/1.15 var(--d);margin:6px 0 8px}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.pk button{min-width:56px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font:700 15px/1 var(--d);cursor:pointer;display:grid;place-items:center;gap:2px;padding:6px 8px}
+.pk button small{font:600 10.5px/1 var(--b);color:var(--mut)}
+.pk button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.pk button.out{color:var(--off);text-decoration:line-through}
+.msg{font-size:14px;color:var(--mut);min-height:22px;margin:4px 0 0}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:80px;object-fit:cover;border-radius:8px}
+.it .q{display:flex;align-items:center;gap:6px}
+.it .q button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.tot b{font:800 22px/1 var(--d)}
+.btn.full{width:100%}
+
+/* painel */
+#painel{display:none}
+body.adm #loja{display:none}
+body.adm #painel{display:block}
+.ptop{background:var(--s1);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);position:sticky;top:0;z-index:40}
+.ptop .w{display:flex;align-items:center;gap:12px;min-height:60px}
+.ptop h1{font:800 18px/1 var(--d);margin:0}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kp div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kp b{display:block;font:800 26px/1 var(--d)}
+.kp span{font-size:13px;color:var(--mut)}
+.pbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.in{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;flex:1 1 200px}
+.pl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));padding-bottom:40px}
+.pc{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:76px 1fr;gap:14px}
+.pc img{width:76px;height:95px;object-fit:cover;border-radius:8px}
+.pc .nm{margin:2px 0 8px}
+.pc.hid{opacity:.55}
+.prc{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.prc label{font-size:13px;color:var(--mut)}
+.prc input{width:120px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;font-variant-numeric:tabular-nums}
+.stk{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.st{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.st button{height:44px;border:0;background:transparent;font-size:20px;cursor:pointer}
+.st span{text-align:center;font:700 13px/1.1 var(--d)}
+.st span b{display:block;font-size:17px}
+.st.z span b{color:var(--off)}
+.pa{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.sm{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600;cursor:pointer}
+.sm.dg{color:#f0a3a3}
+.nf{background:var(--s1);border:1px solid var(--gold);border-radius:14px;padding:16px;margin-bottom:16px;display:none;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.nf.on{display:grid}
+.nf label{display:grid;gap:4px;font-size:13.5px;color:var(--mut)}
+.nf .in{flex:none;width:100%}
+.nf .full{grid-column:1/-1}
+.toast{transition:transform .3s,opacity .3s,visibility .3s;position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top,0px));transform:translate(-50%,-30px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;font-size:14.5px;z-index:80;transition:transform .3s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-block:22px 18px;gap:16px}.mos{display:none}.hero h1{font-size:clamp(28px,8vw,38px);margin-bottom:8px}.hero p{font-size:15.5px}.visit .w{grid-template-columns:1fr}.lnk.hide{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:21px}.facts span{font-size:12px}.facts div{padding:13px 10px}.fl .w{gap:8px}.cnt{display:none}.nf{grid-template-columns:1fr}.mini b{font-size:13px}.bag{padding:8px 12px}.bag .t{display:none}.kp b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lk .l,.lk .r{opacity:1;transform:none}.wm i{transform:none}.wm small{opacity:1;letter-spacing:.62em}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9823a"/><stop offset=".45" stop-color="#f0d993"/><stop offset=".75" stop-color="#d6b46a"/><stop offset="1" stop-color="#a9823a"/></linearGradient>
+    <symbol id="v" viewBox="0 0 120 100"><path d="M0 0h34l30 70-15 30z" fill="url(#gg)"/><path d="M78 0h34L66 92 55 66z" fill="url(#gg)" opacity=".92"/></symbol>
+  </defs>
+</svg>
+
+<div id="intro" role="presentation">
+  <div class="lk">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><path class="l" d="M0 0h34l30 70-15 30z" fill="url(#gg)"/><path class="r" d="M78 0h34L66 92 55 66z" fill="url(#gg)"/></svg>
+    <div class="wm"><span><i>Versátil</i></span><span><i>Store</i></span><small class="gold">Multimarcas</small></div>
+  </div>
+  <span class="skip">toque para entrar</span>
+</div>
+
+<div id="loja">
+  <div class="demo"><b>Prévia</b> feita pela PineWeb para a Versátil Store. Peças e fotos do Instagram da loja; preços e estoque de exemplo.</div>
+  <header class="top"><div class="w">
+    <a class="mini" href="#" aria-label="Versátil Store, início"><svg viewBox="0 0 120 100"><use href="#v"/></svg><b>Versátil Store<small>Multimarcas</small></b></a>
+    <span class="sp"></span>
+    <a class="lnk hide" href="#loja-fisica">A loja</a>
+    <a class="lnk" href="#painel">Painel</a>
+    <button class="bag" id="bagBtn" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="t">Sacola</span><em id="bagN">0</em></button>
+  </div></header>
+
+  <section class="w hero">
+    <div>
+      <h1>Moda masculina das marcas que você procura, em <span class="gold">Valadares</span>.</h1>
+      <p>Veja o que tem na loja agora, com preço e os tamanhos disponíveis. Escolheu? Monte a sacola e finalize pelo WhatsApp.</p>
+    </div>
+    <div class="side">
+    <div class="mos" aria-hidden="true"><img src="img/regata-ellus.jpg" alt="" style="object-position:50% 30%"><img src="img/camiseta-kingjoe.jpg" alt=""><img src="img/short-linho-kingjoe.jpg" alt="" style="object-position:50% 40%"></div>
+    <div class="facts">
+      <div><b>5,0</b><span class="stars">★★★★★</span><span>nota no Google</span></div>
+      <div><b>111</b><span>avaliações de clientes</span></div>
+      <div><b>Brasil</b><span>envio para todo o país</span></div>
+    </div></div>
+  </section>
+  <div class="brands" aria-label="Marcas"><div id="mq"></div></div>
+
+  <div class="fl"><div class="w">
+    <div class="grp" id="fCat" role="group" aria-label="Tipo de peça"></div>
+    <div class="grp" id="fSz" role="group" aria-label="Meu tamanho"><span>Meu tamanho</span></div>
+    <span class="cnt" id="cnt"></span>
+  </div></div>
+
+  <main class="w"><div class="grid" id="grid"></div></main>
+
+  <section class="visit" id="loja-fisica"><div class="w">
+    <div>
+      <h2>Prefere experimentar? Passa aqui.</h2>
+      <p>Av. Santos Dumont, 684, Lourdes, Governador Valadares (MG). Revendedor autorizado das marcas, atendimento de quem entende de caimento.</p>
+      <dl class="hrs"><dt>Segunda a sexta</dt><dd>9:00 às 18:30</dd><dt>Sábado</dt><dd>9:00 às 13:30</dd><dt>WhatsApp</dt><dd>(33) 99949-7787</dd></dl>
+      <div class="acts">
+        <a class="btn pri" id="waTop" href="https://wa.me/5533999497787" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Vers%C3%A1til+Store+Multimarcas+Av.+Santos+Dumont+684+Governador+Valadares" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn" href="https://g.page/r/CXOL6RDLTdX-EAI/review" target="_blank" rel="noopener">Avaliar no Google</a>
+      </div>
+    </div>
+    <div class="how">
+      <div><svg viewBox="0 0 44 44" fill="none" stroke="#d6b46a" stroke-width="2"><rect x="8" y="6" width="28" height="32" rx="4"/><path d="M14 16h16M14 22h16M14 28h9"/></svg><p style="margin:0"><b>Escolha a peça e o tamanho</b><span>Só aparece como disponível o que tem na loja de verdade.</span></p></div>
+      <div><svg viewBox="0 0 44 44" fill="none" stroke="#d6b46a" stroke-width="2"><path d="M10 16h24l-2 20H12z"/><path d="M17 16v-3a5 5 0 0 1 10 0v3"/></svg><p style="margin:0"><b>Monte sua sacola</b><span>Some quantas peças quiser e veja o total na hora.</span></p></div>
+      <div><svg viewBox="0 0 44 44" fill="none" stroke="#d6b46a" stroke-width="2"><path d="M8 36l2.5-7A14 14 0 1 1 16 34.5z"/><path d="M17 17c0 6 4 10 10 10l2-3-4-2-2 2c-2-1-3-2-4-4l2-2-2-4z"/></svg><p style="margin:0"><b>Finalize pelo WhatsApp</b><span>O pedido chega pronto para a equipe: peça, tamanho e total. Pagamento e envio combinados com a loja.</span></p></div>
+    </div>
+  </div></section>
+
+  <footer><div class="w"><span>© 2026 Versátil Store Multimarcas · Governador Valadares, MG</span><span>Site por PineWeb</span></div></footer>
+</div>
+
+<div id="painel">
+  <header class="ptop"><div class="w">
+    <a class="mini" href="#" aria-label="Voltar para a loja"><svg viewBox="0 0 120 100"><use href="#v"/></svg></a>
+    <h1>Painel da loja</h1><span class="sp"></span>
+    <a class="sm" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Ver a loja</a>
+  </div></header>
+  <div class="demo"><b>Demonstração:</b> aqui as mudanças ficam só neste aparelho. No site de verdade, o painel tem senha e a loja atualiza para todo mundo na hora.</div>
+  <main class="w">
+    <div class="kp"><div><b id="kP">0</b><span>peças na loja</span></div><div><b id="kU">0</b><span>unidades em estoque</span></div><div><b id="kE">0</b><span>tamanhos esgotados</span></div></div>
+    <div class="pbar">
+      <input class="in" id="q" type="search" placeholder="Buscar peça ou marca" aria-label="Buscar peça ou marca">
+      <button class="btn pri" id="novaBtn">+ Nova peça</button>
+    </div>
+    <form class="nf" id="nf">
+      <label class="full">Nome da peça<input class="in" id="nNome" required maxlength="60" placeholder="Ex.: Camisa Linho Manga Longa"></label>
+      <label>Marca<input class="in" id="nMarca" required maxlength="30" list="marcas" placeholder="Ex.: Aramis"></label>
+      <label>Tipo<select class="in" id="nCat"></select></label>
+      <label>Preço (R$)<input class="in" id="nPreco" inputmode="decimal" required placeholder="199,90"></label>
+      <label>Tamanhos<select class="in" id="nGrade"><option value="l">P, M, G, GG</option><option value="n">38 a 46</option><option value="u">Tamanho único</option></select></label>
+      <label class="full">Foto da peça<input class="in" id="nFoto" type="file" accept="image/*" style="padding-top:10px"></label>
+      <div class="full pa"><button class="btn pri" type="submit">Salvar peça</button><button class="btn" type="button" id="nCancel">Cancelar</button></div>
+    </form>
+    <datalist id="marcas"></datalist>
+    <div class="pl" id="pl"></div>
+    <p style="text-align:center;padding-bottom:40px"><button class="sm" id="reset">Voltar ao exemplo</button></p>
+  </main>
+</div>
+
+<div class="scr" id="scr"></div>
+<aside class="dr" id="dr" aria-modal="true" role="dialog" aria-labelledby="drT">
+  <div class="dh"><h3 id="drT">Sacola</h3><button class="x" id="drX" aria-label="Fechar">×</button></div>
+  <div class="db" id="drB"></div>
+  <div class="df" id="drF"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

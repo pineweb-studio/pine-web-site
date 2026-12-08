@@ -13,3 +13,6 @@
 
 /social/*
   X-Robots-Tag: noindex
+
+/previas/*
+  X-Robots-Tag: noindex, nofollow
