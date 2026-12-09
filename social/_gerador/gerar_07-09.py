@@ -27,7 +27,5 @@ for i, (q, a) in enumerate(faq, start=2):
     s8.append(render(f"08-{i}", "light", f'<div class="center"><span class="tag" style="margin:0 0 40px;align-self:flex-start">Pergunta {i-1}</span><h2>{q}</h2><p>{a}</p></div>', f"{i}/6"))
 s8.append(render("08-6", "amber", '<div class="center"><h1>Ficou alguma dúvida? Pergunta pra gente.</h1><p style="color:#163A2C">Orçamento por escrito em até 24 horas.</p><div><span class="cta">Link na bio →</span></div></div>', "6/6"))
 
-# 9 — Case Nora Pinho Estética (imagem única)
-s9 = [render("09-1", "dark", f'<div class="eyebrow">Case · Depilação a laser</div><h2>Escolha as áreas <span class="hl">no mapa do corpo.</span></h2>{shot("nora-pinho.webp")}<span class="tag">Agendamento direto no WhatsApp</span>')]
 
-print(s + s8 + s9)
+print(s + s8)
