@@ -1,0 +1,14 @@
+# PineWeb
+
+> A PineWeb cria, publica e cuida de sites para pequenos negócios no Brasil e nos Estados Unidos: sites sob medida, feitos para o celular e para aparecer no Google.
+
+- Serviço: criação de sites de página única, com hospedagem, domínio próprio e SEO local.
+- Atende: Brasil e Estados Unidos (atendimento em português e inglês).
+- Contato: WhatsApp +55 (33) 99810-4096, e-mail pineweb1@gmail.com
+- Instagram: https://www.instagram.com/pineweb.studio/
+
+## Páginas
+
+- [Site da PineWeb (português)](https://pine-web-site.pages.dev/): serviços, portfólio, perguntas frequentes e orçamento
+- [Site da PineWeb (inglês)](https://pine-web-site.pages.dev/?lang=en)
+- [Política de privacidade](https://pine-web-site.pages.dev/privacidade.html)
