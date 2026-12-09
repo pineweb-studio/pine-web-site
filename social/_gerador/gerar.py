@@ -86,8 +86,7 @@ posts["01"] = s
 proj = [("gc-trend.webp", "Loja de importados", "Catálogo com sacola que fecha o pedido no WhatsApp."),
         ("glassmaster.webp", "Limpeza de vidros · Flórida", "Site em inglês com orçamento guiado por serviço."),
         ("maja-kids.webp", "Locação de brinquedos", "Catálogo animado e festa montada direto no WhatsApp."),
-        ("atual-ensino.webp", "Escola de Ensino Médio", "Visual de caderno e perguntas que viram mensagem."),
-        ("nora-pinho.webp", "Depilação a laser", "Mapa do corpo pra escolher as áreas e agendar.")]
+        ("atual-ensino.webp", "Escola de Ensino Médio", "Visual de caderno e perguntas que viram mensagem.")]
 s = [render("02-1", "dark", '<div class="center"><div class="eyebrow">Portfólio</div><h1>5 negócios, <span class="hl">5 sites</span> feitos sob medida</h1><p>Nada de modelo genérico. Arraste e veja.</p></div>', "1/7", True)]
 for i, (img, t, d) in enumerate(proj, start=2):
     s.append(render(f"02-{i}", "light", f'<div class="eyebrow">Projeto {i-1} de 5</div><h2>{t}</h2>{shot(img)}<p>{d}</p>', f"{i}/7"))
