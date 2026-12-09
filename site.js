@@ -38,6 +38,57 @@
     if (navigator.clipboard) navigator.clipboard.writeText(texto).then(feito, function () {});
   });
 
+  /* ---------- Letras: cada título entra letra por letra ---------- */
+  function divideLetras(bloco) {
+    var i = 0;
+    var copia = document.createElement('span');
+    copia.setAttribute('aria-hidden', 'true');
+    (function anda(origem, destino) {
+      origem.childNodes.forEach(function (n) {
+        if (n.nodeType === 3) {
+          n.textContent.split(/(\s+)/).forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { destino.appendChild(document.createTextNode(' ')); return; }
+            var pal = document.createElement('span'); pal.className = 'pal';
+            Array.from(p).forEach(function (c) {
+              var lt = document.createElement('span'); lt.className = 'lt'; lt.textContent = c;
+              lt.style.setProperty('--i', i++); pal.appendChild(lt);
+            });
+            destino.appendChild(pal);
+          });
+        } else if (n.nodeType === 1) {
+          var el = n.cloneNode(false); destino.appendChild(el); anda(n, el);
+        }
+      });
+    })(bloco, copia);
+    var sr = document.createElement('span'); sr.className = 'sr';
+    while (bloco.firstChild) sr.appendChild(bloco.firstChild);
+    bloco.appendChild(sr); bloco.appendChild(copia);
+  }
+  if (!reduz) document.querySelectorAll('.letras').forEach(function (el) {
+    var alvos = el.querySelectorAll(':scope > .pt, :scope > .en');
+    if (el.classList.contains('titulo')) alvos = el.querySelectorAll('.l > span');
+    if (!alvos.length) alvos = [el];
+    Array.prototype.forEach.call(alvos, divideLetras);
+  });
+
+  /* ---------- Números que rolam ---------- */
+  document.querySelectorAll('[data-conta]').forEach(function (b, k) {
+    var n = b.firstChild;
+    if (!n || n.nodeType !== 3) return;
+    var txt = n.textContent.trim(), frag = document.createDocumentFragment();
+    var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = txt; frag.appendChild(sr);
+    Array.from(txt).forEach(function (c, j) {
+      var d = parseInt(c, 10);
+      var odo = document.createElement('span'); odo.className = 'odo'; odo.setAttribute('aria-hidden', 'true');
+      var fita = document.createElement('span'); fita.className = 'fita';
+      for (var v = 0; v < 20; v++) { var x = document.createElement('span'); x.textContent = v % 10; fita.appendChild(x); }
+      fita.style.setProperty('--d', d + 10); fita.style.setProperty('--k', j + (k % 4));
+      odo.appendChild(fita); frag.appendChild(odo);
+    });
+    b.replaceChild(frag, n);
+  });
+
   /* ---------- Manifesto: divide em palavras ---------- */
   var manifesto = (function () {
     var frase = document.querySelector('.manifesto .frase');
@@ -78,7 +129,7 @@
 
   /* ---------- Abertura ---------- */
   var hero = document.querySelector('.hero');
-  function abreHero() { hero.classList.add('aberto'); }
+  function abreHero() { hero.classList.add('aberto'); var t = hero.querySelector('.titulo'); if (t) t.classList.add('visto'); }
   if (root.classList.contains('abertura-on')) {
     var ab = document.querySelector('.abertura'), cont = document.getElementById('ab-cont'), t0 = performance.now();
     (function conta(t) {
@@ -90,7 +141,7 @@
       if (!root.classList.contains('abertura-on')) return;
       ab.classList.add('saindo');
       setTimeout(abreHero, 250);
-      setTimeout(function () { root.classList.remove('abertura-on'); }, 900);
+      setTimeout(function () { root.classList.remove('abertura-on'); }, 1050);
       try { sessionStorage.setItem('pw-abertura', '1'); } catch (e) {}
     };
     setTimeout(fecha, 2200);
@@ -126,7 +177,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -12% 0px' });
-    document.querySelectorAll('.rev').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.rev, .letras:not(.titulo), .numeros').forEach(function (el) { io.observe(el); });
 
     /* Vídeo da cena só toca quando aparece */
     var vio = new IntersectionObserver(function (es) {
@@ -140,7 +191,7 @@
     }, { rootMargin: '200px 0px' });
     document.querySelectorAll('video[data-src]').forEach(function (v) { vio.observe(v); });
   } else {
-    document.querySelectorAll('.rev').forEach(function (el) { el.classList.add('visto'); });
+    document.querySelectorAll('.rev, .letras, .numeros').forEach(function (el) { el.classList.add('visto'); });
   }
 
   /* ---------- Cenas presas na tela: progresso da rolagem vira --p ---------- */
@@ -155,9 +206,14 @@
       if (r.bottom < -vh || r.top > vh * 1.5) return;
       var p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 1.25)));
       p = 1 - Math.pow(1 - p, 3);
+      /* saída: nos últimos 70% de tela a câmera avança para dentro da tela do site */
+      var e = Math.min(1, Math.max(0, (vh - r.bottom + vh * .7) / (vh * .7)));
+      e = e * e;
       c.style.setProperty('--p', p.toFixed(4));
+      c.style.setProperty('--e', e.toFixed(4));
     });
     if (manifesto) manifesto.tick(vh);
+    if (!reduz && scrollY < vh * 1.2) hero.style.setProperty('--s', Math.min(1, scrollY / vh).toFixed(4));
     var y = scrollY;
     topo.classList.toggle('solido', y > 40);
     zap.classList.toggle('ver', y > vh * .9);
