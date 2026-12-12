@@ -1,0 +1,2 @@
+# Me Achei: link curto do evento /fotos/e/<endereco> abre a página do evento
+/fotos/e/:slug  /fotos/e/  200
