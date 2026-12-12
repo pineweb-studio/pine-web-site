@@ -30,7 +30,6 @@ export async function sair() {
 }
 
 async function token() {
-  if (!sessao) return CONFIG.supabaseAnon;
   if (Date.now() > sessao.expira - 120000) {
     try { salvar(await auth('token?grant_type=refresh_token', { refresh_token: sessao.refresh_token })); }
     catch { salvar(null); throw new Error('Sua sessão expirou. Entre de novo.'); }
@@ -39,7 +38,9 @@ async function token() {
 }
 
 export async function rest(caminho, { metodo = 'GET', corpo, prefer, intervalo } = {}) {
-  const h = { apikey: CONFIG.supabaseAnon, Authorization: `Bearer ${await token()}` };
+  // Sem login vai só o apikey (funciona com a chave "anon" antiga e com a "publishable" nova).
+  const h = { apikey: CONFIG.supabaseAnon };
+  if (sessao) h.Authorization = `Bearer ${await token()}`;
   if (corpo !== undefined) h['Content-Type'] = 'application/json';
   if (prefer) h.Prefer = prefer;
   if (intervalo) { h['Range-Unit'] = 'items'; h.Range = intervalo; }
