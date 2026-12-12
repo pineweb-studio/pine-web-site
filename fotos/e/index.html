@@ -21,13 +21,17 @@
 <main id="app">
   <!-- 1. Capa -->
   <section class="capa" id="capa" aria-labelledby="titulo-evento">
-    <div class="capa-tira" aria-hidden="true" id="tira"></div>
+    <div class="capa-foto">
+      <img id="capa-img" alt="" hidden referrerpolicy="no-referrer">
+      <div class="sobre">
+        <p class="mono" id="capa-info">Carregando evento…</p>
+        <h1 id="titulo-evento">Suas fotos, <em>sem procurar</em>.</h1>
+      </div>
+    </div>
     <div class="capa-texto">
-      <p class="mono" id="capa-info">Carregando evento…</p>
-      <h1 id="titulo-evento">Suas fotos, <em>sem procurar</em>.</h1>
       <p class="lead" id="capa-lead">Tire uma selfie e a gente encontra, entre todas as fotos do evento, as que têm você.</p>
       <div class="acoes">
-        <button class="botao luz" id="comecar" disabled>Me encontrar nas fotos <span class="seta">→</span></button>
+        <button class="botao luz" id="comecar" disabled>Encontrar minhas fotos <span class="seta">→</span></button>
         <span class="selo">Sua selfie não sai do seu celular</span>
       </div>
       <div class="aviso" id="capa-erro" role="alert" hidden></div>

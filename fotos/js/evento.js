@@ -21,20 +21,6 @@ function slugDaUrl() {
 
 function erroCapa(msg) { const el = $('#capa-erro'); el.textContent = msg; el.hidden = false; $('#comecar').disabled = true; }
 
-function montarTira() {
-  const cols = 5, porCol = 8, tira = $('#tira');
-  let n = 1, html = '';
-  for (let c = 0; c < cols; c++) {
-    html += '<div class="col">';
-    for (let k = 0; k < porCol * 2; k++) {
-      const num = String(((n++ - 1) % (porCol * cols)) + 1).padStart(3, '0');
-      html += `<div class="quadro${(k * 7 + c * 3) % 11 === 0 ? ' alvo' : ''}" data-n="${num}A"></div>`;
-    }
-    html += '</div>';
-  }
-  tira.innerHTML = html;
-}
-
 function linkRemocao() {
   const assunto = `Remoção de rosto - ${evento ? evento.nome : 'evento'}`;
   const corpo = 'Olá! Quero que os dados do meu rosto sejam apagados deste evento.\n\nLink do evento: ' + location.href +
@@ -44,7 +30,7 @@ function linkRemocao() {
 }
 
 async function iniciar() {
-  montarTira(); linkRemocao();
+  linkRemocao();
   if (!configurado()) return erroCapa('Este sistema ainda está sendo configurado. Volte em breve.');
   const slug = slugDaUrl();
   if (!slug) return erroCapa('Link de evento inválido. Confira o endereço que você recebeu.');
@@ -56,6 +42,7 @@ async function iniciar() {
   document.title = `${evento.nome} · Me Achei`;
   $('#titulo-evento').innerHTML = esc(evento.nome);
   $('#capa-info').textContent = [evento.data ? dataBR(evento.data) : '', `${numero(evento.total_fotos)} fotos`].filter(Boolean).join(' · ');
+  if (evento.capa) { const im = $('#capa-img'); im.src = miniaturaDrive(evento.capa, 1600); im.alt = `Foto do evento ${evento.nome}`; im.hidden = false; }
   $('#contador-topo').textContent = `${numero(evento.total_fotos)} fotos`;
   $('#prazo-texto').textContent = `Os dados de rosto das fotos deste evento são apagados automaticamente em ${dataBR(evento.apagar_em)}. As fotos continuam no Drive do fotógrafo.`;
   linkRemocao();

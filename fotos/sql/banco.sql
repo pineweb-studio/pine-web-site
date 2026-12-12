@@ -16,8 +16,11 @@ create table if not exists public.eventos (
   -- LGPD: rostos são dado biométrico. Tudo do evento é apagado nesta data.
   apagar_em date not null default (current_date + 90),
   pronto boolean not null default false,
-  total_fotos int not null default 0
+  total_fotos int not null default 0,
+  capa_drive_file_id text check (capa_drive_file_id ~ '^[A-Za-z0-9_-]{10,100}$')
 );
+alter table public.eventos add column if not exists capa_drive_file_id text
+  check (capa_drive_file_id ~ '^[A-Za-z0-9_-]{10,100}$');
 
 create table if not exists public.fotos (
   id uuid primary key default gen_random_uuid(),
@@ -67,10 +70,14 @@ create policy rostos_dono on public.rostos for all to authenticated
 
 -- ---------- Funções públicas ----------
 -- Dados da capa do evento (só o necessário, só eventos prontos e dentro do prazo).
+-- (a foto de capa é escolhida pelo fotógrafo; se não escolher, usa a primeira da pasta)
+drop function if exists public.evento_publico(text);
 create or replace function public.evento_publico(p_slug text)
-returns table (id uuid, nome text, data date, total_fotos int, apagar_em date)
+returns table (id uuid, nome text, data date, total_fotos int, apagar_em date, capa text)
 language sql stable security definer set search_path = public, extensions as $$
-  select e.id, e.nome, e.data, e.total_fotos, e.apagar_em
+  select e.id, e.nome, e.data, e.total_fotos, e.apagar_em,
+    coalesce(e.capa_drive_file_id,
+      (select f.drive_file_id from public.fotos f where f.evento_id = e.id order by f.nome_arquivo limit 1))
   from public.eventos e
   where e.slug = p_slug and e.pronto and e.apagar_em >= current_date
   limit 1;
