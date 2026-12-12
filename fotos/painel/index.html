@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel do fotógrafo · Me Achei</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0e0d0c">
+<meta name="theme-color" content="#f3f4fa">
 <link rel="icon" href="/pineweb-simbolo-clara.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fotos/css/fotos.css">
 <script type="module" src="/fotos/js/painel.js"></script>
@@ -49,6 +49,7 @@
           <div class="campo"><label for="ev-dias">Apagar rostos após (dias)</label><input id="ev-dias" type="number" min="7" max="365" value="90" required>
             <small>Exigência da LGPD: dado biométrico tem prazo.</small></div>
         </div>
+        <label class="aceite" style="margin-top:0"><input type="checkbox" id="ev-listado" checked> <span>Mostrar este evento na página inicial (busca por nome). Desligue para evento privado: só entra quem tiver o link ou o QR.</span></label>
         <button class="botao luz" type="submit">Criar e ler as fotos</button>
         <div class="aviso" id="erro-evento" role="alert" hidden></div>
       </form>

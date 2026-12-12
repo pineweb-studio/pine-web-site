@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Me Achei · fotos de evento por selfie · PineWeb</title>
-<meta name="description" content="Sistema da PineWeb para fotógrafos: o participante tira uma selfie e encontra todas as fotos do evento em que aparece. Fotos no seu Google Drive.">
+<title>Me Achei · encontre suas fotos do evento com uma selfie</title>
+<meta name="description" content="Procure o seu evento, tire uma selfie e encontre todas as fotos em que você aparece. Sua selfie não sai do seu celular.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0e0d0c">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/pineweb-simbolo-clara.svg" type="image/svg+xml">
+<link rel="preload" href="/fotos/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fotos/css/fotos.css">
+<script type="module" src="/fotos/js/inicio.js"></script>
 </head>
 <body>
 <header class="topo">
@@ -16,21 +18,27 @@
   <a class="botao linha pequeno" href="/fotos/painel/">Sou fotógrafo</a>
 </header>
 <main>
-  <section class="texto-longo" style="padding-top:clamp(30px,10vh,110px)">
-    <div>
-      <p class="mono">Para fotógrafos de corrida, festa e formatura</p>
-      <h1 style="font-size:clamp(3rem,10vw,6.4rem);line-height:.95">Cada um acha <em>a própria</em> foto.</h1>
-      <p style="font-size:1.2rem;max-width:36ch">O participante tira uma selfie e vê, em segundos, todas as fotos do evento em que aparece. As fotos continuam no seu Google Drive.</p>
-      <div class="linha-acoes" style="gap:16px;margin-top:22px"><a class="botao luz" href="/fotos/painel/">Abrir o painel <span class="seta">→</span></a><span class="selo">Selfie processada no celular, sem guardar</span></div>
-    </div>
+  <section class="heroi" aria-labelledby="t-heroi">
+    <h1 id="t-heroi">Encontre suas <em>fotos</em> aqui</h1>
+    <p>Procure o evento, tire uma selfie e veja na hora todas as fotos em que você aparece.</p>
+    <form class="busca" id="form-busca" role="search">
+      <label for="q" class="visualmente-oculto">Nome do evento</label>
+      <input id="q" type="search" placeholder="Digite o nome do evento" autocomplete="off" maxlength="60">
+      <button class="botao luz" type="submit">Buscar</button>
+    </form>
   </section>
-  <section class="texto-longo">
-    <h2>Como funciona</h2>
-    <ol class="passos">
-      <li><div><strong>Suba as fotos numa pasta do Drive</strong><br><span>Deixe a pasta como “Qualquer pessoa com o link pode ver”.</span></div></li>
-      <li><div><strong>Cole o link no painel</strong><br><span>O próprio navegador lê as fotos e encontra os rostos. Nada é copiado do seu Drive.</span></div></li>
-      <li><div><strong>Mande o link ou o QR do evento</strong><br><span>O participante consente, tira a selfie e baixa a foto original direto do Drive.</span></div></li>
-    </ol>
+  <section class="secao" aria-labelledby="t-eventos">
+    <h2 id="t-eventos" class="visualmente-oculto">Eventos recentes</h2>
+    <div class="eventos-grade" id="eventos" aria-live="polite"></div>
+  </section>
+  <section class="secao">
+    <div class="faixa-fotografo">
+      <div>
+        <h2>É fotógrafo?</h2>
+        <p>Suba as fotos no seu Google Drive, cole o link no painel e mande o QR para o público. Cada um acha a própria foto.</p>
+      </div>
+      <a class="botao luz" href="/fotos/painel/">Abrir o painel <span class="seta">→</span></a>
+    </div>
   </section>
 </main>
 <footer class="rodape"><span>Me Achei · sistema da <a href="/">PineWeb</a></span><a href="/fotos/privacidade.html">Privacidade</a></footer>

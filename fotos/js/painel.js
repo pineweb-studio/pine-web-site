@@ -98,8 +98,8 @@ $('#form-evento').addEventListener('submit', async (e) => {
   try {
     await listarDrive(pasta, true); // confere se a pasta abre antes de criar
     const [ev] = await rest('eventos?select=id,nome,data,slug,pronto,total_fotos,apagar_em,drive_folder_id', { metodo: 'POST', prefer: 'return=representation',
-      corpo: { nome: $('#ev-nome').value.trim(), data: $('#ev-data').value || null, slug, drive_folder_id: pasta, apagar_em: apagar } });
-    $('#form-evento').reset(); slugManual = false; previaSlug();
+      corpo: { nome: $('#ev-nome').value.trim(), data: $('#ev-data').value || null, slug, drive_folder_id: pasta, apagar_em: apagar, listado: $('#ev-listado').checked } });
+    $('#form-evento').reset(); $('#ev-listado').checked = true; slugManual = false; previaSlug();
     await listar();
     indexar(ev);
   } catch (er) {

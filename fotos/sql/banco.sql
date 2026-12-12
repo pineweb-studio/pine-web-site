@@ -19,6 +19,7 @@ create table if not exists public.eventos (
   total_fotos int not null default 0,
   capa_drive_file_id text check (capa_drive_file_id ~ '^[A-Za-z0-9_-]{10,100}$')
 );
+alter table public.eventos add column if not exists listado boolean not null default true;
 alter table public.eventos add column if not exists capa_drive_file_id text
   check (capa_drive_file_id ~ '^[A-Za-z0-9_-]{10,100}$');
 
@@ -83,6 +84,20 @@ language sql stable security definer set search_path = public, extensions as $$
   limit 1;
 $$;
 
+-- Lista de eventos da página inicial (busca pelo nome). Só eventos prontos, listados e no prazo.
+create or replace function public.eventos_publicos(p_busca text default '')
+returns table (slug text, nome text, data date, total_fotos int, capa text)
+language sql stable security definer set search_path = public, extensions as $$
+  select e.slug, e.nome, e.data, e.total_fotos,
+    coalesce(e.capa_drive_file_id,
+      (select f.drive_file_id from public.fotos f where f.evento_id = e.id order by f.nome_arquivo limit 1))
+  from public.eventos e
+  where e.pronto and e.listado and e.apagar_em >= current_date
+    and (coalesce(p_busca, '') = '' or e.nome ilike '%' || left(p_busca, 60) || '%')
+  order by e.data desc nulls last, e.criado_em desc
+  limit 24;
+$$;
+
 -- Busca por selfie. O vetor da selfie só é usado nesta consulta; nada é gravado.
 -- Limiar e limite têm teto no servidor para ninguém "listar" o evento inteiro.
 create or replace function public.buscar_rostos(selfie vector(1024), ev uuid,
@@ -114,6 +129,8 @@ $$;
 revoke execute on function public.rostos_parecidos(vector, uuid, float) from public;
 grant execute on function public.rostos_parecidos(vector, uuid, float) to authenticated;
 revoke execute on function public.evento_publico(text) from public;
+revoke execute on function public.eventos_publicos(text) from public;
+grant execute on function public.eventos_publicos(text) to anon, authenticated;
 revoke execute on function public.buscar_rostos(vector, uuid, float, int) from public;
 grant execute on function public.evento_publico(text) to anon, authenticated;
 grant execute on function public.buscar_rostos(vector, uuid, float, int) to anon, authenticated;

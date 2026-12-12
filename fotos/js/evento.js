@@ -158,12 +158,12 @@ function mostrarResultado(limiar) {
   mostrar('resultado');
   const n = fotos.length;
   $('#resultado-info').textContent = `${evento.nome} · ${numero(evento.total_fotos)} fotos analisadas`;
-  $('#t-resultado').innerHTML = n ? `Achamos <em>${n}</em> foto${n > 1 ? 's' : ''} sua${n > 1 ? 's' : ''}` : 'Nenhuma foto <em>ainda</em>';
+  $('#t-resultado').innerHTML = n ? `🎉 Achamos <em>${n}</em> foto${n > 1 ? 's' : ''} sua${n > 1 ? 's' : ''}` : 'Nenhuma foto <em>ainda</em>';
   $('#ampliar').hidden = limiar >= LIMIAR_AMPLO;
   $('#folha').innerHTML = n ? fotos.map((f, i) => {
     return `<button class="quadro-foto" data-i="${i}" style="animation-delay:${Math.min(i, 12) * 60}ms" aria-label="Ver foto ${i + 1}">
       <img loading="lazy" decoding="async" alt="Foto ${i + 1} do evento" src="${miniaturaDrive(f.drive_file_id, 600)}" referrerpolicy="no-referrer">
-      <span class="leg"><span>${String(i + 1).padStart(3, '0')}A</span><b>baixar ↓</b></span></button>`;
+      <span class="leg"><span></span><b>↓ Baixar</b></span></button>`;
   }).join('') : `<div class="etapa"><p>Não encontramos você com essa selfie. Algumas dicas:</p>
       <ul><li>Tire a selfie de frente, com boa luz e sem óculos escuros.</li><li>Experimente “Mostrar fotos menos parecidas”.</li><li>As fotos podem ainda estar sendo enviadas pelo fotógrafo.</li></ul></div>`;
   $('#t-resultado').focus();
