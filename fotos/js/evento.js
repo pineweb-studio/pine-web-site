@@ -2,6 +2,12 @@ import { CONFIG, configurado } from './config.js';
 import { rpc } from './api.js';
 import { carregar, rostos, detectarRapido, vetorTexto } from './rosto.js';
 import { $, esc, dataBR, numero, miniaturaDrive, baixarDrive, verDrive } from './comum.js';
+import { DEMO } from './demo.js';
+
+// Demonstração: fotos locais, sem banco e sem reconhecimento.
+const urlFoto = (f, larg) => f.local || miniaturaDrive(f.drive_file_id, larg);
+const urlBaixar = (f) => f.local || baixarDrive(f.drive_file_id);
+const urlVer = (f) => f.local || verDrive(f.drive_file_id);
 
 const LIMIAR = 0.45, LIMIAR_AMPLO = 0.5;
 const etapas = ['capa', 'consentimento', 'camera', 'buscando', 'resultado'];
@@ -31,22 +37,36 @@ function linkRemocao() {
 
 async function iniciar() {
   linkRemocao();
-  if (!configurado()) return erroCapa('Este sistema ainda está sendo configurado. Volte em breve.');
   const slug = slugDaUrl();
+  if (slug === DEMO.slug) {
+    const fim = new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
+    evento = { id: 'demo', demo: true, nome: DEMO.nome, data: DEMO.data, total_fotos: DEMO.fotos.length, apagar_em: fim, capa: DEMO.capa };
+    return mostrarEvento();
+  }
+  if (!configurado()) return erroCapa('Este sistema ainda está sendo configurado. Volte em breve.');
   if (!slug) return erroCapa('Link de evento inválido. Confira o endereço que você recebeu.');
   try {
     const r = await rpc('evento_publico', { p_slug: slug });
     evento = r && r[0];
   } catch { return erroCapa('Não conseguimos abrir o evento agora. Tente de novo em instantes.'); }
   if (!evento) return erroCapa('Evento não encontrado, ainda em preparação ou já encerrado.');
+  mostrarEvento();
+}
+
+function mostrarEvento() {
   document.title = `${evento.nome} · Me Achei`;
   $('#titulo-evento').innerHTML = esc(evento.nome);
   $('#capa-info').textContent = [evento.data ? dataBR(evento.data) : '', `${numero(evento.total_fotos)} fotos`].filter(Boolean).join(' · ');
-  if (evento.capa) { const im = $('#capa-img'); im.src = miniaturaDrive(evento.capa, 1600); im.alt = `Foto do evento ${evento.nome}`; im.hidden = false; }
+  if (evento.capa) { const im = $('#capa-img'); im.src = evento.demo ? evento.capa : miniaturaDrive(evento.capa, 1600); im.alt = `Foto do evento ${evento.nome}`; im.hidden = false; }
   $('#contador-topo').textContent = `${numero(evento.total_fotos)} fotos`;
   $('#prazo-texto').textContent = `Os dados de rosto das fotos deste evento são apagados automaticamente em ${dataBR(evento.apagar_em)}. As fotos continuam no Drive do fotógrafo.`;
   linkRemocao();
   $('#comecar').disabled = false;
+  if (evento.demo) {
+    const av = $('#capa-erro'); av.hidden = false; av.style.background = '#fff0e8'; av.style.color = '#8a3412';
+    av.textContent = 'Demonstração: aqui as fotos aparecem sem reconhecimento facial, só para mostrar como o site funciona.';
+    return;
+  }
   carregar().catch(() => {}); // já vai baixando os modelos enquanto a pessoa lê
 }
 
@@ -77,6 +97,7 @@ async function abrirCamera() {
     return;
   }
   const v = $('#video'); v.srcObject = stream; await v.play().catch(() => {});
+  if (evento.demo) { $('#dica').textContent = 'Demonstração: toque no botão'; $('#visor').classList.add('ok'); $('#obturador').disabled = false; return; }
   $('#dica').textContent = 'Carregando o reconhecimento…';
   try { await carregar(); } catch { $('#dica').textContent = 'Não foi possível carregar o reconhecimento. Recarregue a página.'; return; }
   guiar();
@@ -126,6 +147,14 @@ function passo(txt, pct) { $('#buscando-passo').textContent = txt; $('#buscando-
 
 async function buscarCom(canvas) {
   mostrar('buscando'); passo('Lendo seu rosto', 15);
+  if (evento.demo) {
+    limparCanvas(canvas);
+    await new Promise((r) => setTimeout(r, 700)); passo(`Procurando em ${numero(evento.total_fotos)} fotos`, 70);
+    await new Promise((r) => setTimeout(r, 900)); passo('Pronto', 100);
+    fotos = DEMO.fotos.filter((_, i) => i % 5 !== 2 && i % 7 !== 4).slice(0, 18)
+      .map((f) => ({ local: '/fotos/demo/' + f.arq, largura: f.largura, altura: f.altura }));
+    return mostrarResultado(LIMIAR_AMPLO);
+  }
   let vet;
   try {
     await carregar(); passo('Lendo seu rosto', 40);
@@ -162,7 +191,7 @@ function mostrarResultado(limiar) {
   $('#ampliar').hidden = limiar >= LIMIAR_AMPLO;
   $('#folha').innerHTML = n ? fotos.map((f, i) => {
     return `<button class="quadro-foto" data-i="${i}" style="animation-delay:${Math.min(i, 12) * 60}ms" aria-label="Ver foto ${i + 1}">
-      <img loading="lazy" decoding="async" alt="Foto ${i + 1} do evento" src="${miniaturaDrive(f.drive_file_id, 600)}" referrerpolicy="no-referrer">
+      <img loading="lazy" decoding="async" alt="Foto ${i + 1} do evento" src="${urlFoto(f, 600)}" referrerpolicy="no-referrer">
       <span class="leg"><span></span><b>↓ Baixar</b></span></button>`;
   }).join('') : `<div class="etapa"><p>Não encontramos você com essa selfie. Algumas dicas:</p>
       <ul><li>Tire a selfie de frente, com boa luz e sem óculos escuros.</li><li>Experimente “Mostrar fotos menos parecidas”.</li><li>As fotos podem ainda estar sendo enviadas pelo fotógrafo.</li></ul></div>`;
@@ -173,11 +202,13 @@ function mostrarResultado(limiar) {
 function abrirFoto(i) {
   aberta = (i + fotos.length) % fotos.length;
   const f = fotos[aberta];
-  $('#ver-img').src = miniaturaDrive(f.drive_file_id, 2000);
+  $('#ver-img').src = urlFoto(f, 2000);
   $('#ver-img').alt = `Foto ${aberta + 1} de ${fotos.length}`;
   $('#ver-num').textContent = `${String(aberta + 1).padStart(3, '0')} / ${String(fotos.length).padStart(3, '0')}`;
-  $('#ver-baixar').href = baixarDrive(f.drive_file_id);
-  $('#ver-drive').href = verDrive(f.drive_file_id);
+  $('#ver-baixar').href = urlBaixar(f);
+  $('#ver-baixar').toggleAttribute('download', Boolean(f.local));
+  $('#ver-drive').href = urlVer(f);
+  $('#ver-drive').hidden = Boolean(f.local);
   const d = $('#ver'); if (!d.open) d.showModal();
 }
 

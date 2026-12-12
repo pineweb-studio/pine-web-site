@@ -28,6 +28,6 @@
 /fotos/modelos/*
   Cache-Control: public, max-age=2592000
 
-/fotos/painel/*
+/fotos/estudio/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
