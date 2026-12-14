@@ -16,18 +16,3 @@
 
 /previas/*
   X-Robots-Tag: noindex, nofollow
-
-# Me Achei (fotos por selfie): precisa de câmera, WebAssembly/WebGL, Supabase e Google Drive.
-/fotos/*
-  ! Content-Security-Policy
-  ! Permissions-Policy
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co https://www.googleapis.com https://*.googleusercontent.com; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
-  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  X-Robots-Tag: noindex
-
-/fotos/modelos/*
-  Cache-Control: public, max-age=2592000
-
-/fotos/estudio/*
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-store
