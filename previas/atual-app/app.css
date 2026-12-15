@@ -36,3 +36,23 @@ nav.abas button{border:0;background:transparent;display:flex;flex-direction:colu
 nav.abas button.on{font-weight:700}
 nav.abas .ic{width:48px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
 nav.abas button.on .ic{background:#FFC414}
+.rolar{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px 2px;scrollbar-width:none}
+.rolar::-webkit-scrollbar{display:none}
+.rolar .chip{flex:none}
+.planilha{overflow-x:auto;border:1px solid rgba(21,21,21,.18);border-radius:12px;background:#FFFDF6;margin:0 -4px}
+.planilha table{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.planilha th,.planilha td{border-bottom:1px solid rgba(21,21,21,.1);border-right:1px solid rgba(21,21,21,.08);padding:0 8px;height:40px;text-align:center;white-space:nowrap}
+.planilha thead th{background:#151515;color:#FFFDF6;font-size:12px;font-weight:700;height:46px;line-height:1.15;position:sticky;top:0;z-index:2}
+.planilha thead th span{display:block;font-weight:500;color:#FFC414;font-size:11px}
+.planilha tbody th,.planilha tfoot th,.planilha thead th:first-child{position:sticky;left:0;text-align:left;font-weight:600;background:#FFFDF6;z-index:1;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:2px 0 0 rgba(21,21,21,.08)}
+.planilha thead th:first-child{background:#151515;z-index:3}
+.planilha tbody tr:nth-child(even) th,.planilha tbody tr:nth-child(even) td{background:#F7F3E6}
+.planilha .n{display:inline-block;width:20px;color:#8A8575;font-weight:500;font-size:11px}
+.planilha td.tot{font-weight:800}
+.planilha td.baixo{color:#B42318;background:#FDECEA !important}
+.planilha tfoot th,.planilha tfoot td{background:#EFE9D6 !important;font-weight:700}
+.planilha td:has(.cel){padding:3px}
+.planilha .cel{width:58px;height:34px;border:1px solid rgba(21,21,21,.2);border-radius:6px;background:#FFFDF6;text-align:center;font-size:15px;font-weight:700}
+.planilha .cel.ruim{border-color:#B42318;background:#FDECEA;color:#B42318}
+.planilha .vazio{color:#B5AF9E}
+.scroll>*{flex-shrink:0}
