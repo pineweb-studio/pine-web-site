@@ -56,3 +56,12 @@ nav.abas button.on .ic{background:#FFC414}
 .planilha .cel.ruim{border-color:#B42318;background:#FDECEA;color:#B42318}
 .planilha .vazio{color:#B5AF9E}
 .scroll>*{flex-shrink:0}
+.cgrade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cgrade em{font-style:normal;font-size:11px;font-weight:700;color:#8A8575;padding:2px 0}
+.cdia{border:0;background:transparent;border-radius:10px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;font-weight:600;padding:0}
+.cdia b{display:flex;gap:2px;height:6px}
+.cdia b i{width:6px;height:6px;border-radius:3px;display:block}
+.cdia.hoje span{background:#FFC414;border-radius:12px;padding:0 6px}
+.cdia.sel{background:#151515;color:#FFFDF6}
+.cdia.sel.hoje span{color:#151515}
+.cnav{width:44px;height:44px;border-radius:22px;border:1px solid rgba(21,21,21,.2);background:#FFFDF6;font-size:20px;font-weight:700}
