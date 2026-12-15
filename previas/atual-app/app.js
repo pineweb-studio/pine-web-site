@@ -13,26 +13,26 @@
   function fp(x) { return x == null ? '—' : (Number.isInteger(x) ? String(x) : x.toFixed(1).replace('.', ',')); }
 
   var S = {
-    perfil: null, contas: false, tab: 'hoje', tri: 3, dia: 0, turmaProf: '2º ano A',
+    perfil: null, contas: false, tab: 'hoje', tri: 3, dia: 0, turmaProf: '2ª série',
     faltasHoje: {}, chamadaSalva: false,
     dist: [{ id: 'sim', nome: 'Simulado Bernoulli', max: '12' }, { id: 'prova', nome: 'Prova', max: '15' }, { id: 'trab', nome: 'Trabalhos e atividades', max: '8' }],
     pub: null, rasc: null, pubNovo: null,
     secTurma: null, secMat: 'Todas', secTri: 3,
     novoTitulo: '', novoTexto: '', avisosExtra: [], toast: '',
     eventos: null, calAno: 2026, calMes: 11, calDia: '2026-12-14', calVista: 'mes', calTurma: 'Todas', agSeg: 'cal',
-    evTipo: 'Prova', evTurma: '2º ano A', evTitulo: '', evDet: ''
+    evTipo: 'Prova', evTurma: '2ª série', evTitulo: '', evDet: ''
   };
   var toastT;
   function set(o) { for (var k in o) S[k] = o[k]; render(); }
   function aviso(msg) { clearTimeout(toastT); set({ toast: msg }); toastT = setTimeout(function () { set({ toast: '' }); }, 2600); }
 
   /* ---------- turmas e alunos fictícios (sempre em ordem alfabética) ---------- */
-  var TURMAS = ['3º ano A', '2º ano A', '1º ano A'];
-  var T2 = '2º ano A';
-  var TAM = { '3º ano A': 28, '2º ano A': 30, '1º ano A': 32 };
+  var TURMAS = ['3ª série', '2ª série', '1ª série'];
+  var T2 = '2ª série';
+  var TAM = { '3ª série': 30, '2ª série': 30, '1ª série': 27 };
   var NOMES = ['Alice', 'Arthur', 'Beatriz', 'Bernardo', 'Caio', 'Cecília', 'Daniel', 'Eduarda', 'Enzo', 'Fernanda', 'Gabriel', 'Giovana', 'Guilherme', 'Helena', 'Igor', 'Isabela', 'João Pedro', 'Júlia', 'Kauã', 'Larissa', 'Laura', 'Leonardo', 'Lívia', 'Lucas', 'Luísa', 'Manuela', 'Mariana', 'Matheus', 'Miguel', 'Nicole', 'Otávio', 'Pedro', 'Rafael', 'Rafaela', 'Samuel', 'Sofia', 'Thiago', 'Valentina', 'Vinícius', 'Yasmin'];
   var SOBRENOMES = ['Almeida', 'Andrade', 'Barbosa', 'Campos', 'Cardoso', 'Carvalho', 'Duarte', 'Ferreira', 'Fonseca', 'Freitas', 'Gomes', 'Lopes', 'Machado', 'Moreira', 'Nunes', 'Oliveira', 'Pereira', 'Ramos', 'Ribeiro', 'Santos', 'Silva', 'Teixeira', 'Vieira'];
-  var FIXOS = { '2º ano A': ['Ana Clara Souza', 'Bruno Lima', 'Carla Mendes', 'Davi Rocha', 'Elisa Martins', 'Felipe Alves', 'Gabriela Dias', 'Heitor Costa'] };
+  var FIXOS = { '2ª série': ['Ana Clara Souza', 'Bruno Lima', 'Carla Mendes', 'Davi Rocha', 'Elisa Martins', 'Felipe Alves', 'Gabriela Dias', 'Heitor Costa'] };
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
   var ROSTER = {};
   TURMAS.forEach(function (t, ti) {
@@ -50,7 +50,7 @@
   var ABREV = { 'Matemática': 'Mat', 'Português': 'Port', 'Física': 'Fís', 'Química': 'Quí', 'Biologia': 'Bio', 'História': 'Hist', 'Geografia': 'Geo', 'Inglês': 'Ing', 'Redação': 'Red', 'Educação Física': 'Ed. Fís' };
   var PROF = { 'Matemática': 'Marcos', 'Português': 'Helena', 'Física': 'Rui', 'Química': 'Lia', 'Biologia': 'Tânia', 'Inglês': 'Paulo', 'História': 'Célia', 'Geografia': 'Jonas', 'Redação': 'Helena', 'Educação Física': 'Bruna' };
   /* Educação Física só existe no 1º ano */
-  function matsDaTurma(t) { return t === '1º ano A' ? MATS.concat(['Educação Física']) : MATS; }
+  function matsDaTurma(t) { return t === '1ª série' ? MATS.concat(['Educação Física']) : MATS; }
   /* nota fictícia, sempre a mesma para o mesmo aluno, matéria e avaliação */
   function notaGerada(aluno, m, t, i, max) {
     if (aluno.id === 'ana' && DESEMP[m]) { var aj = t === 1 ? 0.95 : t === 2 ? 1 : 1.02; return r05(Math.min(1, DESEMP[m][i] * aj) * max); }
@@ -142,7 +142,7 @@
   function vTopo() {
     var nome = { aluno: 'Ana Clara Souza', prof: 'Prof. Marcos Ribeiro', sec: 'Coordenação' }[S.perfil];
     var ini = { aluno: 'AC', prof: 'MR', sec: 'CO' }[S.perfil];
-    var sub = { aluno: 'Bom dia, aluna do 2º ano A', prof: 'Matemática · 3 turmas', sec: 'Atual Sistema de Ensino' }[S.perfil];
+    var sub = { aluno: 'Bom dia, aluna da 2ª série', prof: 'Matemática · 3 turmas', sec: 'Atual Sistema de Ensino' }[S.perfil];
     return '<div style="display:flex;align-items:center;gap:12px;padding:max(20px,env(safe-area-inset-top)) 20px 14px;padding-top:54px;background:#FFFDF6;border-bottom:1px solid rgba(21,21,21,.12)">' +
       '<div class="d" style="width:44px;height:44px;border-radius:22px;background:#FFC414;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px">' + ini + '</div>' +
       '<div style="flex:1;min-width:0"><div style="font-size:13px;color:#57534A">' + sub + '</div><div class="d" style="font-weight:700;font-size:20px;line-height:1.2">' + nome + '</div></div>' +
@@ -166,10 +166,10 @@
     if (anaFaltou()) h += '<div style="background:#FDECEA;border:1px solid #F3B8B2;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.4;color:#7A1A12"><b>Falta registrada:</b> você faltou hoje. A chamada é feita uma vez por dia, no 1º horário (07:00), e vale para o dia todo.</div>';
     h += '<div style="background:#151515;color:#FFFDF6;border-radius:20px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px">' +
       '<div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#FFC414">Agora · 1º horário · 07:00</div>' +
-      '<div class="d" style="font-weight:700;font-size:30px;line-height:1.1">Matemática</div><div style="font-size:14px;color:#BAB5A6">Prof. Marcos vem até a sua sala (2º ano A)</div></div>' +
+      '<div class="d" style="font-weight:700;font-size:30px;line-height:1.1">Matemática</div><div style="font-size:14px;color:#BAB5A6">Prof. Marcos vem até a sua sala (2ª série)</div></div>' +
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' +
-      '<button data-a="tab" data-v="notas" class="card" style="padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#57534A;font-weight:600">Aproveitamento · 3º tri</span><span class="d" style="font-weight:800;font-size:30px">' + (cont ? Math.round(soma / cont * 100) + '%' : '—') + '</span></button>' +
-      '<button data-a="tab" data-v="notas" class="card" style="padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#57534A;font-weight:600">Dias de falta no trimestre</span><span class="d" style="font-weight:800;font-size:30px">' + totalF + '</span></button></div>' +
+      '<button data-a="tab" data-v="notas" class="card" style="padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#57534A;font-weight:600">Aproveitamento · 3ª etapa</span><span class="d" style="font-weight:800;font-size:30px">' + (cont ? Math.round(soma / cont * 100) + '%' : '—') + '</span></button>' +
+      '<button data-a="tab" data-v="notas" class="card" style="padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#57534A;font-weight:600">Dias de falta na etapa</span><span class="d" style="font-weight:800;font-size:30px">' + totalF + '</span></button></div>' +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><h3 style="margin:0">Avisos</h3><span style="font-size:13px;color:#57534A">' + avisos().length + ' novos</span></div>' +
       vAvisosLista() +
       '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' +
@@ -181,22 +181,22 @@
 
   function vNotas() {
     var tris = [1, 2, 3, 'ano'].map(function (t) {
-      return '<button data-a="tri" data-v="' + t + '" style="border:0;border-radius:10px;height:44px;font-weight:700;font-size:13px;background:' + (S.tri === t ? '#FFFDF6' : 'transparent') + '">' + (t === 'ano' ? 'Ano' : t + 'º tri') + '</button>';
+      return '<button data-a="tri" data-v="' + t + '" style="border:0;border-radius:10px;height:44px;font-weight:700;font-size:13px;background:' + (S.tri === t ? '#FFFDF6' : 'transparent') + '">' + (t === 'ano' ? 'Ano' : t + 'ª etapa') + '</button>';
     }).join('');
     var info, cards;
     var mats = Object.keys(DESEMP);
     if (S.tri === 'ano') {
-      info = 'O ano vale 100 pontos: 30 no 1º trimestre, 35 no 2º e 35 no 3º. Passa quem fizer 60.';
+      info = 'O ano vale 100 pontos: 30 na 1ª etapa (fev a abr), 35 na 2ª (mai a ago) e 35 na 3ª (set a dez). Passa quem fizer 60.';
       cards = mats.map(function (m) {
         var rs = [1, 2, 3].map(function (t) { return resumo(m, t); });
         var tot = rs.reduce(function (a, r) { return a + r.pts; }, 0), ok = tot >= 60;
         return cardNota(m, fp(r05(tot)), '100', Math.min(100, tot), ok ? '#1D6B33' : '#151515', ok ? '#2E9E4F' : '#FFC414',
-          rs.map(function (r, i) { return { txt: (i + 1) + 'º tri ' + fp(r05(r.pts)) + '/' + TRI_MAX[i + 1], bg: '#EFE9D6' }; }),
+          rs.map(function (r, i) { return { txt: (i + 1) + 'ª etapa ' + fp(r05(r.pts)) + '/' + TRI_MAX[i + 1], bg: '#EFE9D6' }; }),
           ok ? 'Já passou dos 60 pontos' : 'Faltam ' + fp(r05(60 - tot)) + ' pontos para os 60');
       });
     } else {
       var t = S.tri, media = TRI_MAX[t] * 0.6;
-      info = 'O ' + t + 'º trimestre vale ' + TRI_MAX[t] + ' pontos. A média é ' + fp(media) + ' (60%), marcada pela linha preta.';
+      info = 'A ' + t + 'ª etapa vale ' + TRI_MAX[t] + ' pontos. A média é ' + fp(media) + ' (60%), marcada pela linha preta.';
       cards = mats.map(function (m) {
         var r = resumo(m, t);
         var bom = r.pts >= media || (r.dist < TRI_MAX[t] && (r.dist === 0 || r.pts / r.dist >= 0.6));
@@ -246,14 +246,14 @@
   var TODAS = 'Escola toda';
   function ev(data, tipo, titulo, turma, det, por) { return { id: 'e' + data + titulo.length + (turma || '').length, data: data, tipo: tipo, titulo: titulo, turma: turma || TODAS, det: det || '', por: por || 'Coordenação' }; }
   var EVENTOS0 = [
-    ev('2026-12-15', 'Trabalho', 'Trabalho de Química', '1º ano A', 'Entrega do relatório do laboratório', 'Lia'),
-    ev('2026-12-16', 'Prova', 'Prova de Matemática', '3º ano A', 'Funções e logaritmos', 'Marcos'),
-    ev('2026-12-17', 'Prova', 'Prova de Física', '2º ano A', 'Capítulos 9 e 10 do Bernoulli. Levar calculadora.', 'Rui'),
-    ev('2026-12-17', 'Prova', 'Prova de Português', '1º ano A', 'Interpretação de texto', 'Helena'),
+    ev('2026-12-15', 'Trabalho', 'Trabalho de Química', '1ª série', 'Entrega do relatório do laboratório', 'Lia'),
+    ev('2026-12-16', 'Prova', 'Prova de Matemática', '3ª série', 'Funções e logaritmos', 'Marcos'),
+    ev('2026-12-17', 'Prova', 'Prova de Física', '2ª série', 'Capítulos 9 e 10 do Bernoulli. Levar calculadora.', 'Rui'),
+    ev('2026-12-17', 'Prova', 'Prova de Português', '1ª série', 'Interpretação de texto', 'Helena'),
     ev('2026-12-18', 'Simulado', 'Simulado Bernoulli', TODAS, 'Manhã toda, no auditório'),
-    ev('2026-12-21', 'Recuperação', 'Recuperação do 3º trimestre', TODAS, 'Para quem ficou abaixo da média'),
-    ev('2026-12-22', 'Escola', 'Fim do 3º trimestre', TODAS, 'Boletins no app'),
-    ev('2026-12-23', 'Escola', 'Formatura do 3º ano', '3º ano A', '19h, no salão da escola'),
+    ev('2026-12-21', 'Recuperação', 'Recuperação da 3ª etapa', TODAS, 'Para quem ficou abaixo da média'),
+    ev('2026-12-22', 'Escola', 'Fim da 3ª etapa', TODAS, 'Boletins no app'),
+    ev('2026-12-23', 'Escola', 'Formatura da 3ª série', '3ª série', '19h, no salão da escola'),
     ev('2026-12-25', 'Feriado', 'Natal', TODAS),
     ev('2027-01-01', 'Feriado', 'Confraternização Universal', TODAS),
     ev('2027-01-11', 'Escola', 'Rematrícula até hoje', TODAS, 'Na secretaria'),
@@ -264,12 +264,12 @@
     ev('2027-03-12', 'Simulado', '1º Simulado Bernoulli', TODAS),
     ev('2027-03-26', 'Feriado', 'Sexta-feira Santa', TODAS),
     ev('2027-04-21', 'Feriado', 'Tiradentes', TODAS),
-    ev('2027-04-30', 'Escola', 'Fim do 1º trimestre', TODAS),
+    ev('2027-04-30', 'Escola', 'Fim da 1ª etapa', TODAS),
     ev('2027-05-08', 'Escola', 'Reunião de pais', TODAS, 'Sábado, 9h'),
     ev('2027-05-27', 'Feriado', 'Corpus Christi', TODAS),
     ev('2027-06-19', 'Escola', 'Festa junina', TODAS),
     ev('2027-07-12', 'Escola', 'Início do recesso de julho', TODAS, 'Volta dia 26'),
-    ev('2027-08-31', 'Escola', 'Fim do 2º trimestre', TODAS),
+    ev('2027-08-31', 'Escola', 'Fim da 2ª etapa', TODAS),
     ev('2027-09-07', 'Feriado', 'Independência', TODAS),
     ev('2027-10-12', 'Feriado', 'Nossa Senhora Aparecida', TODAS),
     ev('2027-11-02', 'Feriado', 'Finados', TODAS),
@@ -344,7 +344,7 @@
       (prof ? '' : '<input class="campo" aria-label="Título" data-in="evTitulo" maxlength="60" placeholder="Título (ex.: Reunião de pais)" value="' + esc(S.evTitulo) + '">') +
       '<input class="campo" aria-label="Conteúdo ou detalhes" data-in="evDet" maxlength="120" placeholder="' + (prof ? 'Conteúdo (ex.: capítulos 9 e 10)' : 'Detalhes (opcional)') + '" value="' + esc(S.evDet) + '">' +
       (choque.length ? '<div style="background:#FDECEA;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.35;color:#7A1A12"><b>Atenção:</b> ' + esc(S.evTurma) + ' já tem ' + esc(choque[0].titulo) + ' neste dia.</div>' : '') +
-      '<button class="btn" data-a="salvarEv">Marcar e avisar ' + (S.evTurma === TODAS ? 'a escola' : 'o ' + esc(S.evTurma)) + '</button></div>';
+      '<button class="btn" data-a="salvarEv">Marcar e avisar ' + (S.evTurma === TODAS ? 'a escola' : 'a ' + esc(S.evTurma)) + '</button></div>';
   }
   S.eventos = EVENTOS0.slice();
   function vCalProf() { return '<h2>Calendário escolar</h2>' + vCalendario(); }
@@ -364,21 +364,21 @@
     return '<h2>Carteirinha</h2><div style="background:#151515;color:#FFFDF6;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:16px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center"><span class="d" style="font-weight:800;font-size:26px;color:#FFC414">ATUAL</span><span style="font-size:12px;color:#BAB5A6">Estudante · 2026</span></div>' +
       '<div style="display:flex;gap:16px;align-items:center"><div style="width:84px;height:104px;border-radius:12px;background:#2A271C;color:#BAB5A6;font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center">Foto do aluno</div>' +
-      '<div style="display:flex;flex-direction:column;gap:4px"><div class="d" style="font-weight:700;font-size:22px;line-height:1.1">Ana Clara Souza</div><div style="font-size:14px;color:#BAB5A6">2º ano A · Ensino Médio</div><div style="font-size:14px;color:#BAB5A6">Matrícula 2026-0142</div></div></div>' +
+      '<div style="display:flex;flex-direction:column;gap:4px"><div class="d" style="font-weight:700;font-size:22px;line-height:1.1">Ana Clara Souza</div><div style="font-size:14px;color:#BAB5A6">2ª série · Ensino Médio</div><div style="font-size:14px;color:#BAB5A6">Matrícula 2026-0142</div></div></div>' +
       '<div role="img" aria-label="Código QR da carteirinha" style="background:#FFFDF6;border-radius:14px;padding:14px;align-self:center;display:grid;grid-template-columns:repeat(21,7px)">' + QR + '</div>' +
       '<div style="font-size:12px;color:#BAB5A6;text-align:center">Mostre este código na portaria e em eventos</div></div>';
   }
 
   function vProfHoje() {
-    var aulas = [['07:00 · 1º horário', '2º ano A', S.chamadaSalva ? 'Chamada do dia feita' : 'Chamada do dia', S.chamadaSalva ? '#E3F4E6' : '#FFC414'], ['09:50', '3º ano A', 'Depois', '#EFE9D6'], ['11:30', '1º ano A', 'Depois', '#EFE9D6']];
+    var aulas = [['07:00 · 1º horário', '2ª série', S.chamadaSalva ? 'Chamada do dia feita' : 'Chamada do dia', S.chamadaSalva ? '#E3F4E6' : '#FFC414'], ['09:50', '3ª série', 'Depois', '#EFE9D6'], ['11:30', '1ª série', 'Depois', '#EFE9D6']];
     return '<h2>Suas aulas hoje</h2>' + aulas.map(function (a) {
       return '<div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-size:13px;color:#57534A">' + a[0] + '</div><div style="font-weight:700;font-size:17px">' + a[1] + '</div></div><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:' + a[3] + '">' + a[2] + '</span></div>';
-    }).join('') + '<div class="muted" style="font-size:13px">A chamada é uma vez por dia e fica com o professor do 1º horário. Hoje, no 2º ano A, é você.</div><button class="btn" data-a="tab" data-v="chamada">Fazer a chamada do dia do 2º ano A</button><button class="btn2" data-a="tab" data-v="lancar">Lançar notas</button>';
+    }).join('') + '<div class="muted" style="font-size:13px">A chamada é uma vez por dia e fica com o professor do 1º horário. Hoje, na 2ª série, é você.</div><button class="btn" data-a="tab" data-v="chamada">Fazer a chamada do dia da 2ª série</button><button class="btn2" data-a="tab" data-v="lancar">Lançar notas</button>';
   }
 
   function vChamada() {
-    return '<h2>Chamada do dia · 2º ano A</h2><div class="muted">Você dá o 1º horário (07:00), então a chamada de hoje é sua. Ela vale para o dia todo e já aparece para os outros professores e a coordenação. Toque em quem faltou.</div>' +
-      '<div style="background:#EFE9D6;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35">3º ano A e 1º ano A: hoje a chamada é da Prof. Helena e da Prof. Lia, que dão o 1º horário lá.</div>' +
+    return '<h2>Chamada do dia · 2ª série</h2><div class="muted">Você dá o 1º horário (07:00), então a chamada de hoje é sua. Ela vale para o dia todo e já aparece para os outros professores e a coordenação. Toque em quem faltou.</div>' +
+      '<div style="background:#EFE9D6;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35">3ª série e 1ª série: hoje a chamada é da Prof. Helena e da Prof. Lia, que dão o 1º horário lá.</div>' +
       ALUNOS.map(function (a) {
         var f = !!S.faltasHoje[a[0]];
         return '<button data-a="falta" data-v="' + a[0] + '" aria-pressed="' + f + '" style="display:flex;align-items:center;gap:12px;background:' + (f ? '#FDECEA' : '#FFFDF6') + ';border:1px solid ' + (f ? '#F3B8B2' : 'rgba(21,21,21,.12)') + ';border-radius:14px;padding:10px 14px;min-height:52px;text-align:left">' +
@@ -391,32 +391,33 @@
   function vLancar() {
     var ds = distSum(), ok = ds === 35, t = S.turmaProf, rasc = S.rasc[t];
     var turmas = TURMAS.map(function (x) { return '<button class="chip' + (t === x ? ' on' : '') + '" data-a="turma" data-v="' + x + '">' + x + '</button>'; }).join('');
-    var cab = '<tr><th scope="col">Aluno</th>' + S.dist.map(function (d) { return '<th scope="col">' + esc(d.nome || 'Sem nome') + '<span>' + fp(num(d.max)) + ' pts</span></th>'; }).join('') + '<th scope="col">Total<span>35 pts</span></th></tr>';
+    var cab = '<tr><th scope="col">Aluno</th>' + S.dist.map(function (d) { return '<th scope="col">' + esc(d.nome || 'Sem nome') + '<span>' + fp(num(d.max)) + ' pts' + (d.id === 'sim' ? ' · travada' : '') + '</span></th>'; }).join('') + '<th scope="col">Total<span>35 pts</span></th></tr>';
     var linhas = ROSTER[t].map(function (a, i) {
       var tot = 0, tem = false;
       var cels = S.dist.map(function (d) {
         var v = (rasc[d.id] || {})[a.id]; if (v == null) v = '';
         if (v !== '') { tot += num(v); tem = true; }
+        if (d.id === 'sim') return '<td class="trava" title="Lançado pela coordenação">' + (v === '' ? '—' : esc(v)) + '</td>';
         return '<td><input class="cel' + celNota(v, num(d.max)) + '" inputmode="decimal" aria-label="' + esc(d.nome) + ' de ' + esc(a.nome) + '" data-in="cel" data-v="' + esc(d.id) + '|' + a.id + '" value="' + esc(v) + '" placeholder="—"></td>';
       }).join('');
       return '<tr><th scope="row"><span class="n">' + (i + 1) + '</span>' + esc(a.nome) + '</th>' + cels + '<td class="tot' + (tem && tot < 21 ? ' baixo' : '') + '">' + (tem ? fp(r05(tot)) : '—') + '</td></tr>';
     }).join('');
-    return '<h2>Lançar notas</h2><div class="muted">Matemática · 3º trimestre. Escolha a turma:</div><div style="display:flex;flex-wrap:wrap;gap:6px">' + turmas + '</div>' +
+    return '<h2>Lançar notas</h2><div class="muted">Matemática · 3ª etapa (set a dez). Escolha a turma:</div><div style="display:flex;flex-wrap:wrap;gap:6px">' + turmas + '</div>' +
       '<div style="display:flex;gap:8px;align-items:center;background:#EFE9D6;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Você só vê as turmas em que dá Matemática. As outras matérias ficam bloqueadas.</span></div>' +
       '<details class="card" style="padding:12px 14px"' + (ok ? '' : ' open') + '><summary style="display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px"><span style="flex:1;font-weight:700;font-size:15px">Distribuição dos 35 pontos</span><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:' + (ok ? '#E3F4E6' : '#FDECEA') + ';color:' + (ok ? '#1D6B33' : '#B42318') + '">' + fp(ds) + ' de 35</span></summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">' +
       S.dist.map(function (d) {
         return '<div style="display:flex;gap:8px;align-items:center"><input class="campo" aria-label="Nome da avaliação" data-in="distNome" data-v="' + esc(d.id) + '" value="' + esc(d.nome) + '" style="flex:1;min-width:0">' +
           '<input class="campo" aria-label="Pontos" inputmode="decimal" data-in="distMax" data-v="' + esc(d.id) + '" value="' + esc(d.max) + '" style="width:56px;text-align:center;font-weight:700">' +
-          '<button data-a="remover" data-v="' + esc(d.id) + '" aria-label="Remover avaliação" style="width:44px;height:44px;border-radius:10px;border:1px solid rgba(21,21,21,.2);background:#FFFDF6;font-size:18px">×</button></div>';
+          (d.id === 'sim' ? '<span title="O simulado é lançado pela coordenação" style="width:44px;text-align:center;font-size:16px" aria-label="Travada">🔒</span></div>' : '<button data-a="remover" data-v="' + esc(d.id) + '" aria-label="Remover avaliação" style="width:44px;height:44px;border-radius:10px;border:1px solid rgba(21,21,21,.2);background:#FFFDF6;font-size:18px">×</button></div>');
       }).join('') +
       '<button data-a="addAval" style="height:44px;border-radius:10px;border:1px dashed rgba(21,21,21,.4);background:transparent;font-weight:700;font-size:14px">+ Adicionar avaliação</button><div class="muted" style="font-size:12px">Vale para as suas 3 turmas.</div></div></details>' +
-      '<div class="muted" style="font-size:13px">Alunos em ordem alfabética. Toque na célula, digite a nota e passe para a próxima. Nota maior que o valor da avaliação fica em vermelho.</div>' +
+      '<div class="muted" style="font-size:13px">Alunos em ordem alfabética. Toque na célula, digite a nota e aperte Enter para ir ao próximo aluno. Nota maior que o valor da atividade fica em vermelho. O simulado vem travado: quem lança é a coordenação, como no Práxis.</div>' +
       '<div class="planilha"><table><thead>' + cab + '</thead><tbody>' + linhas + '</tbody></table></div>' +
-      '<button class="btn" data-a="publicarNotas">Publicar notas do ' + t + '</button>';
+      '<button class="btn" data-a="publicarNotas">Publicar notas da ' + t + '</button>';
   }
 
   function vNovoAviso() {
-    var para = S.perfil === 'sec' ? 'Mensagem para toda a escola (alunos e professores)' : 'Mensagem para o 2º ano A';
+    var para = S.perfil === 'sec' ? 'Mensagem para toda a escola (alunos e professores)' : 'Mensagem para a 2ª série';
     return '<h2>Novo aviso</h2><label for="aviso-titulo" style="font-size:13px;font-weight:700">Título</label>' +
       '<input class="campo" id="aviso-titulo" data-in="titulo" value="' + esc(S.novoTitulo) + '" maxlength="80" style="height:48px;padding:0 14px">' +
       '<label for="aviso-texto" style="font-size:13px;font-weight:700">' + para + '</label>' +
@@ -436,11 +437,11 @@
       ['Avisos enviados', String(avisos().length), 'nesta semana', 'avisos', '#151515', '#FFFDF6']
     ];
     var alertas = [];
-    if (anaFaltou()) alertas.push(['#E5533D', 'Ana Clara Souza faltou hoje', '2º ano A · chamada do dia, feita no 1º horário pelo Prof. Marcos.']);
-    if (ds !== 35) alertas.push(['#E5533D', 'Distribuição de pontos incompleta', 'Matemática 2º ano A soma ' + fp(ds) + ' de 35 pontos no 3º trimestre.']);
+    if (anaFaltou()) alertas.push(['#E5533D', 'Ana Clara Souza faltou hoje', '2ª série · chamada do dia, feita no 1º horário pelo Prof. Marcos.']);
+    if (ds !== 35) alertas.push(['#E5533D', 'Distribuição de pontos incompleta', 'Matemática 2ª série soma ' + fp(ds) + ' de 35 pontos na 3ª etapa.']);
     var fis = ROSTER[T2].filter(function (al) { var r = somaItens(itensAluno(al, 3, 'Física', T2)); return r.dist && r.pts < r.dist * 0.6; }).length;
-    alertas.push(['#FFC414', 'Física 2º ano A: ' + fis + (fis === 1 ? ' aluno abaixo' : ' alunos abaixo') + ' da média', 'Média do 3º trimestre é 21 de 35.'], ['#FFC414', '3 professores sem notas da Prova lançadas', 'Física, Química e Geografia · fim do trimestre dia 22.'], ['#57534A', 'Rematrícula 2027', '34 de 90 famílias já confirmaram.']);
-    return '<h2>Visão geral</h2><div class="muted">Hoje, segunda · 3º trimestre</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' +
+    alertas.push(['#FFC414', 'Física 2ª série: ' + fis + (fis === 1 ? ' aluno abaixo' : ' alunos abaixo') + ' da média', 'Média da 3ª etapa é 21 de 35.'], ['#FFC414', '3 professores sem notas da Prova lançadas', 'Física, Química e Geografia · fim da etapa dia 22.'], ['#57534A', 'Rematrícula 2027', '34 de 90 famílias já confirmaram.']);
+    return '<h2>Visão geral</h2><div class="muted">Hoje, segunda · 3ª etapa</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' +
       kpis.map(function (k) { return '<button data-a="tab" data-v="' + k[3] + '" style="background:' + k[4] + ';color:' + k[5] + ';border:1px solid rgba(21,21,21,.14);border-radius:16px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:88px"><span style="font-size:12px;font-weight:600;opacity:.8">' + k[0] + '</span><span class="d" style="font-weight:800;font-size:28px;line-height:1.1">' + k[1] + '</span><span style="font-size:12px;opacity:.8">' + k[2] + '</span></button>'; }).join('') +
       '</div><h3>Precisa de atenção</h3>' +
       alertas.map(function (a) { return '<div class="card" style="border-radius:14px;display:flex;gap:12px;align-items:flex-start;padding:12px 14px"><span style="width:10px;height:10px;border-radius:5px;margin-top:6px;background:' + a[0] + ';flex:none"></span><div style="flex:1"><div style="font-weight:700;font-size:15px">' + esc(a[1]) + '</div><div style="font-size:13px;color:#57534A;line-height:1.4">' + esc(a[2]) + '</div></div></div>'; }).join('');
@@ -451,9 +452,9 @@
     if (S.secTurma) return vTurmaPlanilha();
     var q = qtdFaltas();
     var info = {
-      '3º ano A': ['96%', 'Feita', 'Simulado Bernoulli na sexta'],
-      '2º ano A': [S.chamadaSalva ? Math.round((30 - q) / 30 * 100) + '%' : '—', S.chamadaSalva ? 'Feita' : 'Pendente', S.chamadaSalva ? 'Chamada do dia feita pelo Prof. Marcos (1º horário)' : 'Chamada do dia ainda não feita'],
-      '1º ano A': ['97%', 'Feita', 'Próxima aula: Português, 09:50']
+      '3ª série': ['96%', 'Feita', 'Simulado Bernoulli na sexta'],
+      '2ª série': [S.chamadaSalva ? Math.round((30 - q) / 30 * 100) + '%' : '—', S.chamadaSalva ? 'Feita' : 'Pendente', S.chamadaSalva ? 'Chamada do dia feita pelo Prof. Marcos (1º horário)' : 'Chamada do dia ainda não feita'],
+      '1ª série': ['97%', 'Feita', 'Próxima aula: Português, 09:50']
     };
     var box = function (l, v) { return '<div style="background:#EFE9D6;border-radius:10px;padding:8px"><div style="font-size:11px;font-weight:600">' + l + '</div><div style="font-weight:800;font-size:17px">' + v + '</div></div>'; };
     return '<h2>Turmas</h2><div class="muted">Toque numa turma para ver as notas de cada aluno em cada matéria.</div>' + TURMAS.map(function (t) {
@@ -465,7 +466,7 @@
   function vTurmaPlanilha() {
     var t = S.secTurma, m = S.secMat, tri = S.secTri, max = TRI_MAX[tri], alunos = ROSTER[t];
     var mats = ['Todas'].concat(matsDaTurma(t)).map(function (x) { return '<button class="chip' + (m === x ? ' on' : '') + '" data-a="secMat" data-v="' + x + '">' + (x === 'Todas' ? 'Todas as matérias' : x) + '</button>'; }).join('');
-    var tris = [1, 2, 3].map(function (x) { return '<button class="chip' + (tri === x ? ' on' : '') + '" data-a="secTri" data-v="' + x + '">' + x + 'º tri</button>'; }).join('');
+    var tris = [1, 2, 3].map(function (x) { return '<button class="chip' + (tri === x ? ' on' : '') + '" data-a="secTri" data-v="' + x + '">' + x + 'ª etapa</button>'; }).join('');
     var cab, linhas, rodape, abaixo = 0;
     function celTot(r) { if (!r.dist) return '<td class="tot">—</td>'; var b = r.pts < r.dist * 0.6; return '<td class="tot' + (b ? ' baixo' : '') + '">' + fp(r05(r.pts)) + '</td>'; }
     if (m === 'Todas') {
@@ -489,13 +490,13 @@
       }).join('');
       rodape = '<tr><th scope="row">Média da turma</th>' + it0.map(function (x, j) { return '<td>' + (x.pts == null && somaA[j] === 0 ? '—' : fp(r05(somaA[j] / alunos.length))) + '</td>'; }).join('') + '<td class="tot">' + fp(r05(somaT / alunos.length)) + '</td></tr>';
     }
-    var legenda = m === 'Todas' ? 'Pontos de cada matéria no ' + tri + 'º trimestre (vale ' + max + '). Vermelho: abaixo de 60% do que já foi lançado.' : 'Prof. ' + PROF[m] + ' · ' + tri + 'º trimestre vale ' + max + ' pontos, média ' + fp(max * 0.6) + '. "—" é nota ainda não lançada.';
+    var legenda = m === 'Todas' ? 'Pontos de cada matéria na ' + tri + 'ª etapa (vale ' + max + '). Vermelho: abaixo de 60% do que já foi lançado.' : 'Prof. ' + PROF[m] + ' · ' + tri + 'ª etapa vale ' + max + ' pontos, média ' + fp(max * 0.6) + '. "—" é nota ainda não lançada.';
     return '<button data-a="fecharTurma" style="align-self:flex-start;border:0;background:transparent;font-weight:700;font-size:15px;min-height:44px;padding:0">‹ Turmas</button>' +
       '<div style="display:flex;align-items:baseline;gap:8px"><h2 style="flex:1">' + t + '</h2><span style="font-size:13px;color:#57534A">' + alunos.length + ' alunos</span></div>' +
       '<div class="rolar">' + mats + '</div><div style="display:flex;gap:6px">' + tris + '</div>' +
       '<div class="muted" style="font-size:13px">' + legenda + '</div>' +
       '<div class="planilha"><table><thead>' + cab + '</thead><tbody>' + linhas + '</tbody><tfoot>' + rodape + '</tfoot></table></div>' +
-      '<div class="card" style="padding:12px 14px;font-size:14px"><b>' + abaixo + '</b> de ' + alunos.length + ' alunos abaixo da média ' + (m === 'Todas' ? 'em alguma matéria' : 'em ' + esc(m)) + ' neste trimestre.</div>';
+      '<div class="card" style="padding:12px 14px;font-size:14px"><b>' + abaixo + '</b> de ' + alunos.length + ' alunos abaixo da média ' + (m === 'Todas' ? 'em alguma matéria' : 'em ' + esc(m)) + ' nesta etapa.</div>';
   }
 
   function vSecFin() {
@@ -549,6 +550,7 @@
     falta: function (v) { var f = Object.assign({}, S.faltasHoje); f[v] = !f[v]; set({ faltasHoje: f, chamadaSalva: false }); },
     salvarChamada: function () { var q = qtdFaltas(); set({ chamadaSalva: true, tab: 'hoje' }); aviso(q ? 'Chamada salva. As faltas já aparecem para os alunos e a coordenação.' : 'Chamada salva. Todos presentes.'); },
     remover: function (v) {
+      if (v === 'sim') return;
       if (S.dist.length <= 1) { aviso('Deixe pelo menos uma avaliação.'); return; }
       set({ dist: S.dist.filter(function (x) { return x.id !== v; }) });
     },
@@ -573,7 +575,7 @@
       if (!titulo) { aviso('Escreva um título para o compromisso.'); return; }
       var novo = { id: 'n' + Date.now(), data: d, tipo: S.evTipo, titulo: titulo.slice(0, 60), turma: S.evTurma, det: S.evDet.trim().slice(0, 120), por: prof ? 'Marcos' : 'Coordenação' };
       set({ eventos: S.eventos.concat([novo]), evTitulo: '', evDet: '' });
-      aviso(titulo + ' marcado em ' + dataLonga(d) + '. ' + (novo.turma === TODAS ? 'A escola toda' : 'O ' + novo.turma) + ' já foi avisado.');
+      aviso(titulo + ' marcado em ' + dataLonga(d) + '. ' + (novo.turma === TODAS ? 'A escola toda' : 'A ' + novo.turma) + ' já foi avisada.');
     },
     abrirTurma: function (v) { set({ secTurma: v }); },
     fecharTurma: function () { set({ secTurma: null }); },
@@ -592,7 +594,7 @@
       });
       var todos = Object.assign({}, S.pub); todos[t] = pub;
       set({ pub: todos, pubNovo: novo });
-      aviso('Notas do ' + t + ' publicadas. Alunos e coordenação já veem.');
+      aviso('Notas da ' + t + ' publicadas. Alunos e coordenação já veem.');
     },
     publicarAviso: function () {
       var t = S.novoTitulo.trim();
