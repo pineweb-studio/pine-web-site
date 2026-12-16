@@ -46,9 +46,9 @@
     ROSTER[t] = lista.map(function (n, i) { return { id: n === 'Ana Clara Souza' ? 'ana' : 't' + ti + 'a' + i, nome: n }; });
   });
   var ALUNOS = ROSTER[T2].map(function (a) { return [a.id, a.nome]; });
-  var MATS = ['Matemática', 'Português', 'Física', 'Química', 'Biologia', 'História', 'Geografia', 'Inglês', 'Redação'];
-  var ABREV = { 'Matemática': 'Mat', 'Português': 'Port', 'Física': 'Fís', 'Química': 'Quí', 'Biologia': 'Bio', 'História': 'Hist', 'Geografia': 'Geo', 'Inglês': 'Ing', 'Redação': 'Red', 'Educação Física': 'Ed. Fís' };
-  var PROF = { 'Matemática': 'Marcos', 'Português': 'Helena', 'Física': 'Rui', 'Química': 'Lia', 'Biologia': 'Tânia', 'Inglês': 'Paulo', 'História': 'Célia', 'Geografia': 'Jonas', 'Redação': 'Helena', 'Educação Física': 'Bruna' };
+  var MATS = ['Matemática', 'Português', 'Física', 'Química', 'Biologia', 'História', 'Geografia', 'Inglês', 'Filosofia', 'Sociologia'];
+  var ABREV = { 'Matemática': 'Mat', 'Português': 'Port', 'Física': 'Fís', 'Química': 'Quí', 'Biologia': 'Bio', 'História': 'Hist', 'Geografia': 'Geo', 'Inglês': 'Ing', 'Filosofia': 'Filo', 'Sociologia': 'Soc', 'Educação Física': 'Ed. Fís' };
+  var PROF = { 'Matemática': 'Marcos', 'Português': 'Helena', 'Física': 'Rui', 'Química': 'Lia', 'Biologia': 'Tânia', 'Inglês': 'Paulo', 'História': 'Célia', 'Geografia': 'Jonas', 'Filosofia': 'Sérgio', 'Sociologia': 'Sérgio', 'Educação Física': 'Bruna' };
   /* Educação Física só existe no 1º ano */
   function matsDaTurma(t) { return t === '1ª série' ? MATS.concat(['Educação Física']) : MATS; }
   /* nota fictícia, sempre a mesma para o mesmo aluno, matéria e avaliação */
@@ -70,7 +70,7 @@
     });
   })();
   var TRI_MAX = { 1: 30, 2: 35, 3: 35 };
-  var DESEMP = { 'Matemática': [.8, .75, .9], 'Português': [.85, .8, .95], 'Física': [.55, .45, .6], 'Química': [.7, .75, .8], 'Biologia': [.9, .8, .95], 'História': [.9, .9, 1], 'Geografia': [.8, .7, .85], 'Inglês': [.95, .9, 1], 'Redação': [.85, .8, .9] };
+  var DESEMP = { 'Matemática': [.8, .75, .9], 'Português': [.85, .8, .95], 'Física': [.55, .45, .6], 'Química': [.7, .75, .8], 'Biologia': [.9, .8, .95], 'História': [.9, .9, 1], 'Geografia': [.8, .7, .85], 'Inglês': [.95, .9, 1], 'Filosofia': [.85, .8, .9], 'Sociologia': [.8, .85, .9] };
 
   function distPadrao(t) { return t === 1 ? [['sim', 'Simulado Bernoulli', 10], ['prova', 'Prova', 12], ['trab', 'Trabalhos e atividades', 8]] : [['sim', 'Simulado Bernoulli', 12], ['prova', 'Prova', 15], ['trab', 'Trabalhos e atividades', 8]]; }
   function itensDe(m, t) {
@@ -222,8 +222,8 @@
     return '<h2>Agenda</h2>' + seg + (S.agSeg === 'cal' ? vCalendario() : vHorarios());
   }
   function vHorarios() {
-    var grade = [['Matemática', 'Português', 'Física', 'Química', 'Biologia', 'Inglês'], ['Português', 'Matemática', 'História', 'Geografia', 'Redação', 'Física'], ['Química', 'Biologia', 'Matemática', 'Português', 'Inglês', 'História'], ['Física', 'Redação', 'Geografia', 'Matemática', 'Biologia', 'Química'], ['Português', 'História', 'Matemática', 'Inglês', 'Geografia', 'Redação']];
-    var profs = { 'Matemática': 'Marcos', 'Português': 'Helena', 'Física': 'Rui', 'Química': 'Lia', 'Biologia': 'Tânia', 'Inglês': 'Paulo', 'História': 'Célia', 'Geografia': 'Jonas', 'Redação': 'Helena' };
+    var grade = [['Matemática', 'Português', 'Física', 'Química', 'Biologia', 'Inglês'], ['Português', 'Matemática', 'História', 'Geografia', 'Filosofia', 'Física'], ['Química', 'Biologia', 'Matemática', 'Português', 'Inglês', 'História'], ['Física', 'Sociologia', 'Geografia', 'Matemática', 'Biologia', 'Química'], ['Português', 'História', 'Matemática', 'Inglês', 'Geografia', 'Filosofia']];
+    var profs = { 'Matemática': 'Marcos', 'Português': 'Helena', 'Física': 'Rui', 'Química': 'Lia', 'Biologia': 'Tânia', 'Inglês': 'Paulo', 'História': 'Célia', 'Geografia': 'Jonas', 'Filosofia': 'Sérgio', 'Sociologia': 'Sérgio' };
     var horas = ['07:00', '07:50', '08:40', '09:50', '10:40', '11:30'];
     var aulas = grade[S.dia].map(function (m, i) { return { hora: horas[i], m: m, p: 'Prof. ' + profs[m], bg: i === 0 && S.dia === 0 ? '#FFF5D1' : '#FFFDF6' }; });
     aulas.splice(3, 0, { hora: '09:30', m: 'Intervalo', p: '', bg: '#EFE9D6' });
